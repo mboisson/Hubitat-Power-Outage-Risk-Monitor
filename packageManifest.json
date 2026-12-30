@@ -1,0 +1,44 @@
+{
+  "packageName": "Power Outage Risk Monitor",
+  "author": "Maxime Boissonneault",
+  "version": "1.0.0",
+  "minimumHEVersion": "2.3.4",
+  "dateReleased": "2026-12-30",
+  "documentationLink": "https://github.com/mboisson/Hubitat-Power-Outage-Risk-Monitor#readme",
+  "licenseFile": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/LICENSE",
+  "releaseNotes": "1.0.0: Initial HPM release including the Power Outage Risk Monitor app, Power Outage Risk Virtual Sensor driver, and optional EC GeoMet Spatial Weather Alerts and Hydro-Quebec Outage & Maintenance Monitor drivers.",
+  "apps": [
+    {
+      "id": "792cc239-b6c4-430d-8e57-61ed09197c63",
+      "name": "Power Outage Risk Monitor",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/apps/Power_Outage_Risk_Monitor.groovy",
+      "required": true,
+      "oauth": false,
+      "primary": true
+    }
+  ],
+  "drivers": [
+    {
+      "id": "ab6abf8c-ef64-49bf-982a-864578d77a55",
+      "name": "Power Outage Risk Virtual Sensor",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/Power_Outage_Risk_Virtual_Sensor.groovy",
+      "required": true
+    },
+    {
+      "id": "a3e50cce-3745-4aeb-808f-493371817b8a",
+      "name": "EC GeoMet Spatial Weather Alerts",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/EC_GeoMet_Spatial_Weather_Alerts.groovy",
+      "required": false
+    },
+    {
+      "id": "bbc0993d-24f3-48c1-8152-f959a5616963",
+      "name": "Hydro-Quebec Outage & Maintenance Monitor",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/Hydro_Quebec_Outage_Maintenance_Monitor.groovy",
+      "required": false
+    }
+  ]
+}
