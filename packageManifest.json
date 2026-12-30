@@ -1,12 +1,12 @@
 {
   "packageName": "Power Outage Risk Monitor",
   "author": "Maxime Boissonneault",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minimumHEVersion": "2.3.4",
   "dateReleased": "2026-12-30",
   "documentationLink": "https://github.com/mboisson/Hubitat-Power-Outage-Risk-Monitor#readme",
   "licenseFile": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/LICENSE",
-  "releaseNotes": "1.0.0: Initial HPM release including the Power Outage Risk Monitor app, Power Outage Risk Virtual Sensor driver, and optional EC GeoMet Spatial Weather Alerts and Hydro-Quebec Outage & Maintenance Monitor drivers.",
+  "releaseNotes": "1.1.0: Generalize Power Outage Risk Monitor with pluggable multi-device inputs (weather forecasts, weather/disaster alerts, utility outages, and local PowerSource/UPS sensors), km/h & mph wind unit support, and compatibility with existing Hubitat weather/alert drivers (OWM-Alerts, NOAA Weather Alerts, Weather Canada, built-in OWM/Open-Meteo, Tempest/Ecowitt). Add 5 optional zero-API-key drivers for worldwide coverage: Open-Meteo 48h Outage Forecast (Global), GDACS Global Disaster Alerts (Worldwide), NOAA NWS Spatial Weather Alerts (USA), DOE ODIN US Outage Monitor (USA), and MeteoAlarm Europe Weather Alerts (34 European countries).\n1.0.0: Initial HPM release including Power Outage Risk Monitor, Power Outage Risk Virtual Sensor, EC GeoMet Spatial Weather Alerts, and Hydro-Quebec Outage & Maintenance Monitor.",
   "apps": [
     {
       "id": "792cc239-b6c4-430d-8e57-61ed09197c63",
@@ -27,6 +27,20 @@
       "required": true
     },
     {
+      "id": "f934f8f0-c342-4351-bca9-2793b2feeec1",
+      "name": "Open-Meteo 48h Outage Forecast",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/Open_Meteo_Outage_Forecast.groovy",
+      "required": false
+    },
+    {
+      "id": "858546d6-8662-4116-90ee-8c1a8a4bca7a",
+      "name": "GDACS Global Disaster Alerts",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/GDACS_Global_Disaster_Alerts.groovy",
+      "required": false
+    },
+    {
       "id": "a3e50cce-3745-4aeb-808f-493371817b8a",
       "name": "EC GeoMet Spatial Weather Alerts",
       "namespace": "mboisson",
@@ -38,6 +52,27 @@
       "name": "Hydro-Quebec Outage & Maintenance Monitor",
       "namespace": "mboisson",
       "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/Hydro_Quebec_Outage_Maintenance_Monitor.groovy",
+      "required": false
+    },
+    {
+      "id": "2841a15c-6fd6-4969-af13-bf831e2f08a8",
+      "name": "NOAA NWS Spatial Weather Alerts",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/NOAA_NWS_Spatial_Weather_Alerts.groovy",
+      "required": false
+    },
+    {
+      "id": "9dac3908-ffb2-4b22-9402-b9e9b613dd1e",
+      "name": "DOE ODIN US Outage Monitor",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/DOE_ODIN_US_Outage_Monitor.groovy",
+      "required": false
+    },
+    {
+      "id": "65c3e13d-4977-47b0-adfa-496b2ffff765",
+      "name": "MeteoAlarm Europe Weather Alerts",
+      "namespace": "mboisson",
+      "location": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/drivers/MeteoAlarm_Europe_Weather_Alerts.groovy",
       "required": false
     }
   ]
