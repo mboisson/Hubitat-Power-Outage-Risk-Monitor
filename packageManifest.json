@@ -1,12 +1,12 @@
 {
   "packageName": "Power Outage Risk Monitor",
   "author": "Maxime Boissonneault",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "minimumHEVersion": "2.3.4",
   "dateReleased": "2026-12-30",
   "documentationLink": "https://github.com/mboisson/Hubitat-Power-Outage-Risk-Monitor#readme",
   "licenseFile": "https://raw.githubusercontent.com/mboisson/Hubitat-Power-Outage-Risk-Monitor/main/LICENSE",
-  "releaseNotes": "1.1.0: Generalize Power Outage Risk Monitor with pluggable multi-device inputs (weather forecasts, weather/disaster alerts, utility outages, and local PowerSource/UPS sensors), km/h & mph wind unit support, and compatibility with existing Hubitat weather/alert drivers (OWM-Alerts, NOAA Weather Alerts, Weather Canada, built-in OWM/Open-Meteo, Tempest/Ecowitt). Add 5 optional zero-API-key drivers for worldwide coverage: Open-Meteo 48h Outage Forecast (Global), GDACS Global Disaster Alerts (Worldwide), NOAA NWS Spatial Weather Alerts (USA), DOE ODIN US Outage Monitor (USA), and MeteoAlarm Europe Weather Alerts (34 European countries).\n1.0.0: Initial HPM release including Power Outage Risk Monitor, Power Outage Risk Virtual Sensor, EC GeoMet Spatial Weather Alerts, and Hydro-Quebec Outage & Maintenance Monitor.",
+  "releaseNotes": "1.1.1: Debounce weather/alert attribute bursts with a 2-second timer in Power Outage Risk Monitor so multi-attribute device polls collapse into a single evaluation (while keeping immediate evaluation on powerSource changes).\n1.1.0: Generalize Power Outage Risk Monitor with pluggable multi-device inputs (weather forecasts, weather/disaster alerts, utility outages, and local PowerSource/UPS sensors), km/h & mph wind unit support, and compatibility with existing Hubitat weather/alert drivers (OWM-Alerts, NOAA Weather Alerts, Weather Canada, built-in OWM/Open-Meteo, Tempest/Ecowitt). Add 5 optional zero-API-key drivers for worldwide coverage: Open-Meteo 48h Outage Forecast (Global), GDACS Global Disaster Alerts (Worldwide), NOAA NWS Spatial Weather Alerts (USA), DOE ODIN US Outage Monitor (USA), and MeteoAlarm Europe Weather Alerts (34 European countries).\n1.0.0: Initial HPM release including Power Outage Risk Monitor, Power Outage Risk Virtual Sensor, EC GeoMet Spatial Weather Alerts, and Hydro-Quebec Outage & Maintenance Monitor.",
   "apps": [
     {
       "id": "792cc239-b6c4-430d-8e57-61ed09197c63",

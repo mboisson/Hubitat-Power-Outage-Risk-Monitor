@@ -81,9 +81,22 @@ def updated() { unsubscribe(); unschedule(); initialize() }
 def initialize() {
     createChildDevice()
     getAllInputDevices().each { dev ->
-        dev.getSupportedAttributes().each { attr -> subscribe(dev, attr.name, "evaluateRisk") }
+        dev.getSupportedAttributes().each { attr -> subscribe(dev, attr.name, "scheduleEvaluateRisk") }
     }
     runEvery1Hour("evaluateRisk")
+    evaluateRisk()
+}
+
+def scheduleEvaluateRisk(evt = null) {
+    if (evt?.name == "powerSource") {
+        unschedule("runDebouncedEvaluation")
+        evaluateRisk(evt)
+        return
+    }
+    runIn(2, "runDebouncedEvaluation", [overwrite: true])
+}
+
+def runDebouncedEvaluation() {
     evaluateRisk()
 }
 
@@ -136,7 +149,7 @@ def refreshAll() {
         if (dev.hasCommand("refresh")) dev.refresh()
     }
     evaluateRisk()
-    runIn(5, "evaluateRisk")
+    runIn(5, "runDebouncedEvaluation", [overwrite: true])
 }
 
 def evaluateRisk(evt = null) {
